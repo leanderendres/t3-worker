@@ -1,0 +1,8 @@
+[Unit]
+Description=Keep the Mac Studio linked as a T3 Code environment (renews the 30-day link)
+After=studio-tunnel.service
+Wants=studio-tunnel.service
+
+[Service]
+Type=oneshot
+ExecStart=/home/leander/Sites/t3-worker/lib/studio-link.sh
