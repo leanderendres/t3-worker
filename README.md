@@ -170,6 +170,23 @@ to roughly 380 GB before the mirror needs more space); `--max-delete=5000` caps
 deletions per run. The T7 is only ever read. Deleted or overwritten files are not lost: they move to
 `/srv/t7-mirror/deleted/<date>/` and are kept for 30 days.
 
+## The Mac Studio as the agents' main machine (since 2026-11-01)
+
+The laptop stays the hub (Oleander, Home Assistant, timers, backups, the main
+T3 Code); agents run on Cedric May's Mac Studio first (30 cores, 96 GB) under
+the user `leanderendres`, with its own T3 Code server linked here as an
+environment. Pieces kept in this repository:
+
+| File | What |
+|---|---|
+| `systemd/user/studio-tunnel.service` | SSH tunnel: the studio's T3 (`127.0.0.1:3783` here), Oleander there (`127.0.0.1:4780`), this server's SSH there (`127.0.0.1:2222`, key allowed only through the tunnel) |
+| `systemd/user/studio-link.{service,timer}`, `lib/studio-link.sh` | renews the 30-day T3 link daily when fewer than 10 days are left |
+| `lib/studio-repos.sh` | brings repositories to the studio (GitHub first, unpushed work from here) and adds the remotes `studio` / `t3-worker` |
+| `lib/studio-status.py` | the state for Oleander's service card `studio-agenten` |
+
+Where a new agent runs is decided by `agent-ziel` (agent-home); the rules
+for working there are in agent-home's `mac-studio.md`.
+
 ## Repository layout
 
 ```
