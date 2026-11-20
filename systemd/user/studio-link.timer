@@ -1,8 +1,8 @@
 [Unit]
-Description=Daily check of the Mac Studio's T3 link
+Description=Hourly check of the Mac Studio's T3 link
 
 [Timer]
-OnCalendar=*-*-* 06:40:00 Europe/Berlin
+OnCalendar=*-*-* *:40:00
 Persistent=true
 
 [Install]

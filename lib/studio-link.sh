@@ -3,8 +3,11 @@
 # A link lasts 30 days; this renews it when fewer than 10 are left, when it is
 # missing or when it failed. It mints a five-minute pairing code on the studio
 # over SSH (never printed) and links through the studio-tunnel (127.0.0.1:3783).
-# Run daily by studio-link.timer; by hand: lib/studio-link.sh [--force]
+# First makes sure the studio's agents run at all (studio-dienste.sh: without a
+# desktop session of Leander there, none of his LaunchAgents start).
+# Run hourly by studio-link.timer; by hand: lib/studio-link.sh [--force]
 set -euo pipefail
+"$(dirname "$0")/studio-dienste.sh" || echo "studio-link: could not check the studio's agents." >&2
 t3=$HOME/.local/bin/t3
 url=http://127.0.0.1:3783
 force=${1:-}
@@ -21,6 +24,7 @@ if [[ $state == ok* && $force != --force ]]; then
   echo "studio-link: linked, ${state#ok } days left."
   exit 0
 fi
+for _ in 1 2 3 4 5 6; do curl -fsS -o /dev/null --max-time 10 "$url/" 2>/dev/null && break; sleep 5; done
 curl -fsS -o /dev/null --max-time 10 "$url/" || { echo "studio-link: the studio's T3 does not answer through the tunnel." >&2; exit 1; }
 code=$(ssh -o BatchMode=yes studio 'zsh -lc "t3 pair --label t3-worker --ttl 5m 2>&1"' | sed -n 's/^Token: \([A-Z0-9]*\)$/\1/p')
 [[ -n $code ]] || { echo "studio-link: no pairing code from the studio." >&2; exit 1; }

@@ -1,5 +1,5 @@
 [Unit]
-Description=Keep the Mac Studio linked as a T3 Code environment (renews the 30-day link)
+Description=Keep the Mac Studio linked as a T3 Code environment (starts its agents, renews the 30-day link)
 After=studio-tunnel.service
 Wants=studio-tunnel.service
 
