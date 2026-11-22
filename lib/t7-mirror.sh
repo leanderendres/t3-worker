@@ -9,6 +9,8 @@
 #   - the source is not empty
 #   - the source file count is at least 50 % of the last successful run
 #   - the source uses at most 95 % of the mirror filesystem size
+# .Server-Sicherung (written nightly by ~/.local/share/sicherung/t7.sh) is left out:
+# the HDD already holds the same data in server-sicherung/.
 # The source is NTFS or exFAT, the mirror ext4. rsync -a needs nothing per type:
 # both drivers present every file with the mount's uid/gid/umask (copied as
 # shown), neither has symlinks or devices here, and no xattrs or ACLs are
@@ -29,7 +31,8 @@ MIN_FILE_RATIO=50     # percent of the last successful file count
 MAX_FILL=95           # percent of the mirror filesystem size
 MAX_DELETE=5000
 # shellcheck disable=SC2016  # literal Windows folder name
-EXCLUDES=('$RECYCLE.BIN' 'System Volume Information' '.Trashes' '.Spotlight-V100' '.fseventsd')
+EXCLUDES=('$RECYCLE.BIN' 'System Volume Information' '.Trashes' '.Spotlight-V100' '.fseventsd'
+    '.Server-Sicherung')
 
 STARTED=$(date +%s)
 FILES=0
